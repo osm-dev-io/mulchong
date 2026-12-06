@@ -88,14 +88,14 @@ def build():
         nav = ''.join(f'<a href="{PAGE_LINKS[slug]}" class="nav-link {"active" if slug == page else ""} {"nav-cta" if slug == "franchise" else ""}"'+(' aria-current="page"' if slug == page else '')+f'>{escape(nav_label)}</a>' for slug, nav_label in NAV_LABELS.items())
         body = Template(path.read_text()).substitute(values)
         breadcrumb = '' if page == 'index' else breadcrumb_template.substitute(label=escape(label))
+        page_url = urljoin(SITE_URL, PAGE_LINKS[page])
         if page == 'media':
             search_metadata = '<meta name="robots" content="noindex">'
         else:
-            canonical = urljoin(SITE_URL, PAGE_LINKS[page])
-            search_metadata = f'<link rel="canonical" href="{escape(canonical)}">'
+            search_metadata = f'<link rel="canonical" href="{escape(page_url)}">'
             url = ElementTree.SubElement(sitemap, 'url')
-            ElementTree.SubElement(url, 'loc').text = canonical
-        rendered = base.substitute(**values, body=body, breadcrumb=breadcrumb, navigation=nav, title=escape(title), description=escape(description), search_metadata=search_metadata, page=page)
+            ElementTree.SubElement(url, 'loc').text = page_url
+        rendered = base.substitute(**values, body=body, breadcrumb=breadcrumb, navigation=nav, title=escape(title), description=escape(description), search_metadata=search_metadata, page=page, page_url=escape(page_url), og_image_url=escape(urljoin(SITE_URL, 'assets/og-image.jpg')))
         (OUT / f'{page}.html').write_text(rendered)
         count += 1
     ElementTree.indent(sitemap, space='  ')

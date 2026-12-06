@@ -18,7 +18,8 @@ PAGES = {
     'media': ('언론 · 미디어', '언론 · 미디어 | 물총칼국수', '물총칼국수의 미디어 소개와 공식 채널 소식을 만나보세요.'),
     'franchise': ('가맹 문의', '창업 절차 및 가맹 문의 | 물총칼국수', '물총칼국수 가맹 상담 안내와 창업 준비 사항을 확인하세요.'),
 }
-NAV_PAGES = {slug: info for slug, info in PAGES.items() if slug != 'media'}
+NAV_LABELS = {slug: info[0] for slug, info in PAGES.items() if slug != 'media'}
+NAV_LABELS['franchise'] = '창업 안내'
 PAGE_LINKS = {slug: './' if slug == 'index' else f'{slug}.html' for slug in PAGES}
 
 def menu_card(item, preview=False):
@@ -40,7 +41,7 @@ def store_cards():
         if item.get('opening_notice'):
             detail = f'<p class="store-opening-notice">{escape(item["opening_notice"])}</p>'
         elif item.get('url'):
-            detail = f'<a class="store-list-link" href="{escape(item["url"])}" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기 <span aria-hidden="true">↗</span></a>'
+            detail = f'<a class="button button-outline store-list-link" href="{escape(item["url"])}" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기 <span aria-hidden="true">↗</span></a>'
         else:
             detail = ''
         cards.append(f'''<article class="store-list-item">
@@ -61,12 +62,12 @@ def franchise_contact():
         links = []
         if contact.get('phone'):
             phone = escape(contact['phone'])
-            links.append(f'<a class="button button-gold" href="tel:{phone.replace("-", "")}">전화 상담 {phone}</a>')
+            links.append(f'<a class="button button-primary" href="tel:{phone.replace("-", "")}">전화 상담 {phone}</a>')
         if contact.get('email'):
             email = escape(contact['email'])
             links.append(f'<a class="button button-outline-light" href="mailto:{email}">이메일 문의</a>')
         return '<h2>물총칼국수와 함께할<br>다음 이야기를 들려주세요.</h2><p>희망 지역과 점포 유무, 개점 시기를 알려주시면<br>더 구체적인 상담을 도와드릴 수 있습니다.</p><div class="contact-actions">'+''.join(links)+'</div>'
-    return '<span class="contact-status">가맹 상담 안내</span><h2>함께할 다음 이야기를<br>준비하고 있습니다.</h2><p>공식 가맹 상담 연락처는 추후 안내해 드립니다.<br>매장 방문 정보는 매장 찾기에서 확인하실 수 있습니다.</p><a class="button button-gold" href="stores.html">본점 방문 안내</a>'
+    return '<span class="contact-status">가맹 상담 안내</span><h2>함께할 다음 이야기를<br>준비하고 있습니다.</h2><p>공식 가맹 상담 연락처는 추후 안내해 드립니다.<br>매장 방문 정보는 매장 찾기에서 확인하실 수 있습니다.</p><a class="button button-primary" href="stores.html">본점 방문 안내</a>'
 
 def build():
     OUT.mkdir(exist_ok=True)
@@ -75,6 +76,7 @@ def build():
         shutil.copytree(public, OUT, dirs_exist_ok=True)
     shutil.copytree(ROOT / 'assets', OUT / 'assets', dirs_exist_ok=True)
     base = Template((ROOT / 'templates/base.html').read_text())
+    breadcrumb_template = Template((ROOT / 'templates/breadcrumb.html').read_text())
     values = {k: escape(v) for k, v in DATA.items() if isinstance(v, str)}
     values.update(year='2026', franchise_phone=escape(DATA['franchise']['phone'] or ''), franchise_phone_plain=(DATA['franchise']['phone'] or '').replace('-', ''), menu_preview=''.join(menu_card(m, True) for m in DATA['menus'][:4]), menu_feature_cards=menu_feature_cards(), menu_cards=''.join(menu_card(m) for m in DATA['menus']), store_cards=store_cards(), store_count=str(len(DATA['stores'])), media_cards=media_cards(), franchise_contact=franchise_contact())
     count = 0
@@ -83,9 +85,9 @@ def build():
         path = ROOT / 'templates' / f'{page}.html'
         if not path.exists():
             continue
-        nav = ''.join(f'<a href="{PAGE_LINKS[slug]}" class="nav-link {"active" if slug == page else ""} {"nav-cta" if slug == "franchise" else ""}"'+(' aria-current="page"' if slug == page else '')+f'>{info[0]}</a>' for slug, info in NAV_PAGES.items())
-        footer_nav = ''.join(f'<a href="{PAGE_LINKS[slug]}">{info[0]}</a>' for slug, info in NAV_PAGES.items())
+        nav = ''.join(f'<a href="{PAGE_LINKS[slug]}" class="nav-link {"active" if slug == page else ""} {"nav-cta" if slug == "franchise" else ""}"'+(' aria-current="page"' if slug == page else '')+f'>{escape(nav_label)}</a>' for slug, nav_label in NAV_LABELS.items())
         body = Template(path.read_text()).substitute(values)
+        breadcrumb = '' if page == 'index' else breadcrumb_template.substitute(label=escape(label))
         if page == 'media':
             search_metadata = '<meta name="robots" content="noindex">'
         else:
@@ -93,7 +95,7 @@ def build():
             search_metadata = f'<link rel="canonical" href="{escape(canonical)}">'
             url = ElementTree.SubElement(sitemap, 'url')
             ElementTree.SubElement(url, 'loc').text = canonical
-        rendered = base.substitute(**values, body=body, navigation=nav, footer_navigation=footer_nav, title=escape(title), description=escape(description), search_metadata=search_metadata, page=page)
+        rendered = base.substitute(**values, body=body, breadcrumb=breadcrumb, navigation=nav, title=escape(title), description=escape(description), search_metadata=search_metadata, page=page)
         (OUT / f'{page}.html').write_text(rendered)
         count += 1
     ElementTree.indent(sitemap, space='  ')

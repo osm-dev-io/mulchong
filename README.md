@@ -41,6 +41,22 @@ npm run dev
 
 언론·방송 자료를 전달받으면 `media` 배열에 `category` (`press`, `broadcast`), `label`, `platform`, `title`, `description`, `url`을 추가합니다. 현재는 확인된 공식 채널만 포함되어 있습니다.
 
+## 디자인 시스템
+
+색상 팔레트와 역할별 토큰은 [tokens.css](site/assets/tokens.css)에 정의합니다. 페이지 스타일에서는 용도에 맞는 `--color-*` 토큰을 사용합니다.
+
+| 용도 | 토큰 |
+| --- | --- |
+| 로고 배경 | `--color-brand` |
+| 주요 버튼 | `--color-action`, `--color-on-action`, `--color-action-hover` |
+| 페이지와 섹션 배경 | `--color-surface`, `--color-surface-subtle`, `--color-surface-inverse` |
+| 본문과 보조 문구 | `--color-text`, `--color-text-muted`, `--color-text-inverse` |
+| 구분선과 포커스 | `--color-border`, `--color-border-strong`, `--color-focus` |
+
+기본 배경색을 바꾸면 공통 템플릿의 브라우저 테마 색상(`theme-color`)도 맞춰 수정합니다.
+
+하위 페이지의 경로 표시는 공통 템플릿에서 만들며, 헤더 아래 여백은 `--space-page-top`으로 관리합니다. 홈은 헤더 바로 아래에 배너를 배치합니다.
+
 ## 확인
 
 ```sh

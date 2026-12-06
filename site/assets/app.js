@@ -1,5 +1,33 @@
 'use strict';
 
+const heroVideo = document.querySelector('.home-banner-video');
+if (heroVideo) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+
+  function updateHeroVideo() {
+    if (reducedMotion.matches || connection?.saveData) {
+      heroVideo.pause();
+      heroVideo.classList.remove('is-ready');
+      return;
+    }
+    if (!heroVideo.hasAttribute('src')) heroVideo.src = heroVideo.dataset.src;
+    heroVideo.play().catch(() => {
+      heroVideo.classList.remove('is-ready');
+    });
+  }
+
+  heroVideo.addEventListener('playing', () => {
+    heroVideo.classList.add('is-ready');
+  });
+  heroVideo.addEventListener('error', () => {
+    heroVideo.classList.remove('is-ready');
+  });
+  reducedMotion.addEventListener('change', updateHeroVideo);
+  connection?.addEventListener('change', updateHeroVideo);
+  updateHeroVideo();
+}
+
 function revealImageWhenVisible(frame) {
   const image = frame?.querySelector('img');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -1,0 +1,53 @@
+:root {
+  /* Layout */
+  --space-page-top: 24px;
+
+  /* Palette */
+  --palette-red: #e61b1f;
+  --palette-black: #000;
+  --palette-white: #fff;
+  --palette-gray-100: #f5f5f5;
+  --palette-gray-200: #dedede;
+  --palette-gray-600: #767676;
+  --palette-gray-700: #595959;
+
+  /* Surfaces, text, and borders */
+  --color-surface: var(--palette-white);
+  --color-surface-subtle: var(--palette-gray-100);
+  --color-surface-inverse: var(--palette-black);
+  --color-text: var(--palette-black);
+  --color-text-muted: var(--palette-gray-700);
+  --color-text-inverse: var(--palette-white);
+  --color-border: var(--palette-gray-200);
+  --color-border-strong: var(--palette-gray-600);
+
+  /* Brand and interaction */
+  --color-brand: var(--palette-red);
+  --color-accent: var(--palette-red);
+  --color-action: var(--palette-red);
+  --color-action-hover: var(--palette-black);
+  --color-on-action: var(--palette-white);
+  --color-focus: var(--palette-red);
+
+  /* Translucent UI details */
+  --color-border-inverse: #ffffff3b;
+  --color-border-inverse-subtle: #ffffff24;
+  --color-border-inverse-strong: #ffffff6b;
+  --color-surface-inverse-hover: #ffffff12;
+  --color-icon-inverse-muted: #ffffff85;
+  --color-icon-inverse-hover: #ffffffc2;
+  --color-decoration: #00000030;
+  --color-decoration-inverse: #ffffff28;
+  --color-status-border-inverse: #ffffff52;
+  --color-shadow-soft: #0000001b;
+  --color-shadow: #0000001f;
+  --color-shadow-strong: #00000026;
+  --color-photo-scrim: #0009;
+  --color-banner-scrim-edge: #0000000d;
+  --color-banner-scrim-end: #00000052;
+  --color-banner-scrim-middle: #000000c4;
+  --color-banner-scrim-start: #000000ed;
+  --color-banner-scrim-end-mobile: #00000066;
+  --color-banner-scrim-middle-mobile: #000000c9;
+  --color-banner-scrim-start-mobile: #000000f2;
+}

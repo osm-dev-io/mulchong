@@ -1,6 +1,19 @@
 # 물총칼국수 웹사이트
 
-물총칼국수 외주 제작용 정적 브랜드 웹사이트입니다. 관리자 페이지, API, 데이터베이스와 문의 접수 서버는 포함하지 않습니다.
+운영 사이트는 [web/](web/README.md)의 Astro 프로젝트입니다. Node.js 24와 pnpm 10으로 개발합니다.
+
+```sh
+cd web
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+## GitHub Pages 배포
+
+`main` 브랜치에 `web/` 또는 [pages.yml](.github/workflows/pages.yml)의 변경 사항을 푸시하면 GitHub Actions가 `web/dist/`를 [물총칼국수 홈페이지](https://www.mulchong.com/)에 배포합니다. 기존 `site/`는 배포에서 제외합니다.
+
+<details>
+<summary>기존 사이트 보관용 안내</summary>
 
 프로젝트는 `site/`에 있습니다. 빌드 결과는 `site/dist/`에 생성됩니다. HTML/CSS/JavaScript만 사용하므로 일반 정적 호스팅에서 제공할 수 있습니다. 빌드 결과와 루트의 납품 ZIP은 생성물이라 Git에는 포함하지 않습니다.
 
@@ -69,4 +82,4 @@ node --check assets/app.js
 
 공식 로고·브랜드 지침, 사진의 최종 사용 승인, 전체 가맹점 목록, 보도·방송 원문, 확정된 가맹 조건을 전달받아 반영해야 합니다. 실제 본점 메뉴·연락처·영업 정보와 공개된 사업자 사진을 사용했으며, 출처와 확인 범위는 `site/SOURCES.md`에 기록했습니다.
 
-사이트의 공유 범위와 정식 배포 주소는 의뢰인 검수 후 결정할 수 있습니다.
+</details>

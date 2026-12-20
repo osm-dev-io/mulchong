@@ -34,13 +34,13 @@ pnpm dev
 
 ## GitHub Pages
 
-현재 배포는 기존 `site/`를 사용합니다. `web/`만 수정해도 운영 사이트는 바뀌지 않습니다.
+`main`에 `web/` 또는 [배포 워크플로](../.github/workflows/pages.yml) 변경 사항을 푸시하면 GitHub Actions가 `pnpm check`와 `pnpm build`를 실행하고 `web/dist/`만 배포합니다. Actions에서 수동 실행도 가능합니다. 기존 `site/`는 참고용으로 보관합니다.
 
-저장소 하위 경로에서 확인하려면 `web/`에서 다음 명령을 실행합니다.
+빌드 시 GitHub Pages에서 받은 주소를 `PAGES_URL`로 전달합니다. 현재 운영 주소에 맞춰 미리 보려면 `web/`에서 다음 명령을 실행합니다.
 
 ```sh
-PAGES_URL=https://osm-dev-io.github.io/mulchong/ pnpm build
-PAGES_URL=https://osm-dev-io.github.io/mulchong/ pnpm preview
+PAGES_URL=https://www.mulchong.com/ pnpm build
+PAGES_URL=https://www.mulchong.com/ pnpm preview
 ```
 
-나중에 배포 대상을 전환할 때는 `.github/workflows/pages.yml`의 변경 감지 경로와 빌드 폴더를 `web/`으로 바꾸고 Node.js와 pnpm으로 빌드합니다. GitHub Pages의 실제 주소를 `PAGES_URL`로 전달하고 `web/dist/`를 업로드합니다.
+저장소 하위 경로를 테스트할 때는 두 명령 모두 `PAGES_URL=https://osm-dev-io.github.io/mulchong/`을 사용합니다.

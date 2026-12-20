@@ -1,0 +1,161 @@
+---
+import { reviews, reviewUrl } from '../reviews';
+
+const colors = ['#dda53f', '#729e8c', '#cc8059', '#8c93b9', '#c79999', '#7fa1b6', '#99ae64'];
+const split = Math.ceil(reviews.length / 2);
+const rows = [reviews.slice(0, split), reviews.slice(split)];
+---
+
+<section id="voice">
+  <div class="wrap section-heading">
+    <h2>손님이 남긴 후기</h2>
+    <p>네이버 방문자 후기 중 일부를 발췌했습니다.</p>
+  </div>
+  {rows.map((row, rowIndex) => (
+    <div class="track">
+      {[0, 1, 2].map((copy) => (
+        <div class="grouped" aria-hidden={copy > 0 ? 'true' : undefined}>
+          {row.map(({ branch, visited, rating, excerpt }, index) => (
+            <article>
+              <div class="flex items-center justify-between gap-2">
+                <div class="reviewer" aria-hidden="true">
+                  <span
+                    class="portrait"
+                    style={{ backgroundColor: colors[(index + rowIndex * 3) % colors.length] }}
+                  ></span>
+                  <span>방문자 {String.fromCharCode(65 + rowIndex * split + index)}</span>
+                </div>
+                <a
+                  class="badge rounded-full"
+                  href={reviewUrl(branch)}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={branch + ' 네이버 리뷰 보기 (새 창)'}
+                  tabindex={copy ? -1 : undefined}
+                >
+                  네이버 리뷰
+                </a>
+              </div>
+              <div class="stars" role="img" aria-label={'별 ' + rating + '개'}>
+                {'★'.repeat(rating)}
+                {'☆'.repeat(5 - rating)}
+              </div>
+              <blockquote cite={reviewUrl(branch)}>{excerpt}</blockquote>
+              <small class="mt-auto">
+                {branch} · <time datetime={visited}>{visited.replaceAll('-', '.')} 방문</time>
+              </small>
+            </article>
+          ))}
+        </div>
+      ))}
+    </div>
+  ))}
+</section>
+<style>
+  #voice {
+    overflow: hidden;
+    padding-block: clamp(92px, 12vw, 170px);
+  }
+  #voice .section-heading p {
+    font-size: 15px;
+  }
+  .track,
+  .grouped {
+    display: flex;
+    width: max-content;
+  }
+  .grouped {
+    animation: scroll 105s linear infinite;
+  }
+  .track:last-child {
+    margin-top: 26px;
+  }
+  .track:last-child .grouped {
+    animation-direction: reverse;
+    animation-delay: -38s;
+  }
+  .track:hover .grouped,
+  .track:active .grouped,
+  #voice:focus-within .grouped {
+    animation-play-state: paused;
+  }
+  @keyframes scroll {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    padding: 19px 18px;
+    border: 1px solid #e5e2de;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 8px 22px #261c1110;
+    width: clamp(220px, 19vw, 260px);
+    min-height: clamp(310px, 26vw, 346px);
+    margin-right: 18px;
+  }
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    filter: blur(3.5px);
+    user-select: none;
+  }
+  .portrait {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+  }
+  article .badge {
+    border: none;
+    height: 26px;
+    padding-inline: 11px;
+    background: #f5f5f3;
+    color: #4a453e;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  article .badge:hover,
+  article .badge:focus-visible {
+    background: var(--brand-soft);
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+  .stars {
+    margin: 12px 0 10px;
+    color: #f8a600;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: 2px;
+  }
+  blockquote {
+    padding-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: normal;
+  }
+  small {
+    color: inherit;
+  }
+  article small {
+    color: #57524c;
+    font-size: 13px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      max-width: 100%;
+      overflow: auto;
+      padding-left: 20px;
+    }
+    .grouped[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+import { steps, phone, call, video, videoEmbed } from '../content';
+import FranchiseLetter from './FranchiseLetter.astro';
+---
+
+<section id="join" class="wrap">
+  <div>
+    <h2>창업 상담부터 매장 오픈까지</h2>
+    <p class="mt-4">상담과 입지 선정부터 개점 후 운영까지 함께합니다.</p>
+    <a class="btn pill mt-7" href={call}>가맹 문의 {phone}</a>
+  </div>
+  <dl>
+    {steps.map((step) => (
+      <div>
+        <dt>{step.name}</dt>
+        <dd>{step.description}</dd>
+      </div>
+    ))}
+  </dl>
+  <FranchiseLetter />
+  <section id="franchise-video" aria-label="물총칼국수 소개 영상">
+    <iframe
+      src={videoEmbed}
+      title="물총칼국수 소개 영상 | 연합뉴스경제TV 매거진 Y"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+    <a href={video} target="_blank" rel="noopener noreferrer">
+      유튜브에서 영상 보기 <span aria-hidden="true">↗</span>
+    </a>
+  </section>
+</section>
+
+<style>
+  #join {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+    column-gap: 5.5%;
+    padding-bottom: clamp(95px, 12vw, 165px);
+  }
+  #franchise-video {
+    grid-column: 1 / -1;
+    margin-top: clamp(64px, 8vw, 120px);
+    padding-top: 24px;
+    text-align: center;
+  }
+  iframe {
+    display: block;
+    width: min(100%, 960px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto 10px;
+    border: 0;
+    background: black;
+  }
+  #franchise-video a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: #4a453e;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  #franchise-video a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    align-items: baseline;
+    border-top: 1px solid #0002;
+    padding-block: 20px;
+  }
+  dt {
+    font: 800 20px 'Wanted Sans Variable', sans-serif;
+  }
+  dd,
+  p {
+    color: #4a453e;
+  }
+  @media (max-width: 900px) {
+    #join {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    dl {
+      margin-top: 32px;
+    }
+    dt {
+      font-size: 17px;
+    }
+    dl div {
+      gap: 10px;
+    }
+  }
+</style>

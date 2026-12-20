@@ -1,0 +1,311 @@
+---
+import Images from '@lucide/astro/icons/images';
+import Star from '@lucide/astro/icons/star';
+import ImageIcon from '@lucide/astro/icons/image';
+import Folder from '@lucide/astro/icons/folder';
+import Utensils from '@lucide/astro/icons/utensils';
+import Store from '@lucide/astro/icons/store';
+import Tag from '@lucide/astro/icons/tag';
+import Award from '@lucide/astro/icons/award';
+import Book from '@lucide/astro/icons/book-open';
+import Search from '@lucide/astro/icons/search';
+import Close from '@lucide/astro/icons/x';
+import Copy from '@lucide/astro/icons/copy';
+import Grid from '@lucide/astro/icons/layout-grid';
+import List from '@lucide/astro/icons/list';
+import Download from '@lucide/astro/icons/download';
+import Open from '@lucide/astro/icons/arrow-up-right';
+import Sheet from '@lucide/astro/icons/file-spreadsheet';
+import Left from '@lucide/astro/icons/chevron-left';
+import Right from '@lucide/astro/icons/chevron-right';
+import Down from '@lucide/astro/icons/chevron-down';
+import { scan } from './catalog';
+import { bytes, dimensions } from './format';
+import './library.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
+const assets = await scan();
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const icons: Record<string, typeof Folder> = {
+  '메뉴·제품': Utensils,
+  배너: ImageIcon,
+  매장: Store,
+  브랜드: Tag,
+  '수상·등록': Award,
+  '가맹 참고': Book,
+};
+const categories = [...new Set(assets.map((a) => a.category))];
+const formats = [...new Set(assets.map((a) => a.format))].sort();
+const fileCount = assets.reduce((n, a) => n + a.paths.length, 0);
+---
+
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>이미지 라이브러리 · 물총칼국수</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href={base}>
+        물총칼국수
+      </a>
+      <div class="search-field">
+        <Search size={19} />
+        <input
+          id="query"
+          type="search"
+          placeholder="이미지 이름, 매장, 파일명 검색"
+          aria-label="이미지 검색"
+          autocomplete="off"
+        />
+        <kbd>/</kbd>
+      </div>
+      <a class="site-link" href={base} target="_blank" rel="noopener">
+        사이트 보기 <Open size={16} />
+      </a>
+    </header>
+    <div class="workspace">
+      <aside aria-label="이미지 분류">
+        <div class="categories">
+          <button data-cat="" aria-pressed="true">
+            <Images />
+            전체 이미지 <span>{assets.length}</span>
+          </button>
+          <button data-cat="star" aria-pressed="false">
+            <Star />
+            즐겨찾기 <span id="star-count">0</span>
+          </button>
+          <h2>카테고리</h2>
+          {categories.map((group) => {
+            const Icon = icons[group] ?? Folder;
+            return (
+              <button data-cat={group} aria-pressed="false">
+                <Icon />
+                {group}
+                <span>{assets.filter((a) => a.category === group).length}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div class="summary">
+          <h2>보관 위치</h2>
+          {['새 사이트', '기존 사이트만', '참고 전용'].map((source, i) => (
+            <button data-source={source} aria-pressed="false">
+              <i class={'dot dot-' + i}></i>
+              {source}
+              <span>{assets.filter((a) => a.source === source).length}</span>
+            </button>
+          ))}
+        </div>
+        <p class="footnote">
+          원본 파일 {fileCount}개 · 중복 {fileCount - assets.length}개
+        </p>
+      </aside>
+      <main>
+        <div class="page-title">
+          <h1>
+            이미지 라이브러리{' '}
+            <span id="count" aria-live="polite">
+              {assets.length}
+            </span>
+          </h1>
+          <button id="export" class="btn action">
+            <Sheet size={17} />
+            목록 저장<span> (CSV)</span>
+          </button>
+        </div>
+        <div class="toolbar">
+          <div class="filters">
+            <label>
+              <select id="source" aria-label="보관 위치">
+                <option value="">모든 위치</option>
+                <option>새 사이트</option>
+                <option>기존 사이트만</option>
+                <option>참고 전용</option>
+              </select>
+              <Down />
+            </label>
+            <label>
+              <select id="format" aria-label="파일 형식">
+                <option value="">모든 형식</option>
+                {formats.map((f) => (
+                  <option>{f}</option>
+                ))}
+              </select>
+              <Down />
+            </label>
+            <label>
+              <select id="orientation" aria-label="이미지 방향">
+                <option value="">모든 방향</option>
+                <option>가로형</option>
+                <option>세로형</option>
+                <option>정사각형</option>
+              </select>
+              <Down />
+            </label>
+            <button id="reset" hidden>
+              초기화
+            </button>
+          </div>
+          <div class="display">
+            <label>
+              <select id="sort" aria-label="정렬 방식">
+                <option value="default">기본 순서</option>
+                <option value="name">이름순</option>
+                <option value="size">용량 큰 순</option>
+                <option value="pixels">해상도순</option>
+              </select>
+              <Down />
+            </label>
+            <div class="switch">
+              <button aria-label="격자 보기" title="격자 보기" data-view="grid" aria-pressed="true">
+                <Grid />
+              </button>
+              <button aria-label="목록 보기" title="목록 보기" data-view="list" aria-pressed="false">
+                <List />
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="gallery">
+          {assets.map((asset) => {
+            const url = base + 'assets/image/' + asset.id;
+            const [path] = asset.paths;
+            return (
+              <article data-asset={JSON.stringify(asset)}>
+                <button class="inspect" aria-label={asset.title + ' 상세 보기'} aria-haspopup="dialog">
+                  <span
+                    class:list={[
+                      'thumb',
+                      {
+                        fit:
+                          !['매장', '메뉴·제품'].includes(asset.category) ||
+                          asset.orientation !== '가로형' ||
+                          asset.name === 'full-menu-board.png',
+                      },
+                    ]}
+                  >
+                    <img
+                      src={url + '?thumb'}
+                      width={asset.width || undefined}
+                      height={asset.height || undefined}
+                      alt={asset.title}
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    {asset.source === '참고 전용' && <span class="ref-label">참고 전용</span>}
+                  </span>
+                  <span class="info">
+                    <strong>{asset.title}</strong>
+                    <span class="filename" title={asset.name}>
+                      {asset.name}
+                    </span>
+                    <span class="meta">
+                      {dimensions(asset)}
+                      <b>·</b>
+                      {bytes(asset.size)}
+                    </span>
+                  </span>
+                  <span class="list-path">{path}</span>
+                  <span class="list-size">
+                    {dimensions(asset)}
+                    <br />
+                    {bytes(asset.size)}
+                  </span>
+                </button>
+                <button
+                  class="star"
+                  aria-pressed="false"
+                  aria-label={asset.title + ' 즐겨찾기'}
+                  title="즐겨찾기"
+                >
+                  <Star />
+                </button>
+                <button
+                  class="copy"
+                  data-copy={path}
+                  title="경로 복사"
+                  aria-label={asset.title + ' 경로 복사'}
+                >
+                  <Copy />
+                </button>
+              </article>
+            );
+          })}
+        </div>
+        <div id="empty" hidden>
+          <Images size={36} />
+          <h2 id="empty-message">조건에 맞는 이미지가 없습니다</h2>
+          <button class="btn" id="clear">
+            전체 이미지 보기
+          </button>
+        </div>
+      </main>
+    </div>
+    <dialog id="detail" aria-labelledby="asset-title">
+      <div class="modal-body">
+        <div class="viewer">
+          <img id="large" alt="" />
+          <button id="previous" title="이전 이미지" aria-label="이전 이미지">
+            <Left />
+          </button>
+          <button id="next" title="다음 이미지" aria-label="다음 이미지">
+            <Right />
+          </button>
+          <span id="position"></span>
+        </div>
+        <div class="details">
+          <div class="detail-head">
+            <span id="category"></span>
+            <button id="save-star" title="즐겨찾기" aria-label="즐겨찾기" aria-pressed="false">
+              <Star />
+            </button>
+            <button id="close" title="닫기" aria-label="닫기" autofocus>
+              <Close />
+            </button>
+          </div>
+          <h2 id="asset-title"></h2>
+          <p id="asset-name"></p>
+          <dl>
+            <div>
+              <dt>크기</dt>
+              <dd id="size"></dd>
+            </div>
+            <div>
+              <dt>파일</dt>
+              <dd id="type"></dd>
+            </div>
+            <div>
+              <dt>보관 위치</dt>
+              <dd id="location"></dd>
+            </div>
+            <div id="usage-row">
+              <dt>사용 위치</dt>
+              <dd id="usage"></dd>
+            </div>
+          </dl>
+          <p id="notice" hidden>
+            가맹 정보 참고용 원본입니다. 사이트에는 필요한 부분만 발췌해 사용하세요.
+          </p>
+          <h3>파일 경로</h3>
+          <div id="paths"></div>
+          <div class="actions">
+            <a class="btn" target="_blank" rel="noopener" id="original">
+              원본 열기 <Open size={16} />
+            </a>
+            <a class="btn action" id="download">
+              <Download size={16} />
+              다운로드
+            </a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="./library.ts"></script>
+  </body>
+</html>

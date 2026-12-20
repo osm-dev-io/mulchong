@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import kit from '../assets/meal-kit.webp';
+import { shop } from '../content';
+---
+
+<section id="kit" aria-labelledby="kit-title">
+  <div class="wrap">
+    <h2 id="kit-title">집에서도 즐기는<br />물총칼국수 밀키트</h2>
+    <Image src={kit} width={900} alt="물총칼국수 밀키트 상품 사진" loading="lazy" />
+    <div>
+      <p>푸짐한 조개와 시원한 국물 맛을 식탁에서 만나보세요.</p>
+      <a class="btn pill" href={shop} target="_blank" rel="noopener" aria-label="네이버 스마트스토어에서 밀키트 구매하기 (새 창)">
+        밀키트 구매하기 ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  #kit {
+    margin-bottom: clamp(90px, 12vw, 180px);
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    max-width: 1120px;
+    padding-block: clamp(44px, 5vw, 80px);
+    row-gap: 18px;
+  }
+  h2 {
+    align-self: end;
+    font-size: clamp(34px, 4vw, 62px);
+    line-height: 1.2;
+  }
+  img {
+    grid-area: 1 / 2 / 3 / 3;
+    place-self: center;
+    width: min(82%, 420px);
+    height: auto;
+    transform: translateY(-4%) rotate(-6deg);
+    filter: drop-shadow(0 16px 18px #210c0866);
+  }
+  p {
+    font-size: clamp(16px, 1.4vw, 20px);
+    text-wrap: balance;
+  }
+  #kit .pill {
+    margin-top: 28px;
+    background: white;
+    color: var(--color-primary);
+  }
+  #kit .pill:hover {
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+  }
+  @media (max-width: 760px) {
+    .wrap {
+      grid-template-columns: 1fr;
+      text-align: center;
+      row-gap: 8px;
+      padding-block: 56px;
+    }
+    img {
+      grid-area: auto;
+      width: min(78%, 300px);
+    }
+    .pill {
+      max-width: 100%;
+    }
+  }
+</style>

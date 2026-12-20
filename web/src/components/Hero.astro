@@ -1,0 +1,179 @@
+---
+import { Image } from 'astro:assets';
+import { photos } from '../content';
+const slides = [
+  [photos.noodles, '김이 오르는 물총칼국수'],
+  [photos.clams, '동죽과 바지락, 홍합을 담은 냄비'],
+  [photos.pancake, '갓 부친 해물파전'],
+] as const;
+---
+
+<section id="top" aria-label="물총칼국수 소개">
+  {slides.map(([src, alt], i) => (
+    <Image
+      src={src}
+      alt={alt}
+      class="slide"
+      aria-hidden={i !== 0}
+      widths={[768, 1280, 1920]}
+      sizes={i === 0 ? 'max(100vw, 220svh)' : 'max(100vw, 130svh)'}
+      loading={i === 0 ? 'eager' : 'lazy'}
+      fetchpriority={i === 0 ? 'high' : 'low'}
+      quality={88}
+    />
+  ))}
+  <div class="wrap hero-inner">
+    <div>
+      <h1>
+        푸짐한 조개,
+        <br />
+        시원한 한 그릇
+      </h1>
+      <p>천안 원성동에서 시작한 물총칼국수</p>
+      <a class="btn pill" href="#join">가맹 문의</a>
+    </div>
+    <div class="indicators flex justify-center">
+      {slides.map(([, alt], i) => (
+        <button type="button" aria-label={alt} aria-current={i === 0 ? 'true' : 'false'}></button>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  #top {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    background: #201c16;
+    color: white;
+    touch-action: pan-y pinch-zoom;
+  }
+  .slide,
+  #top::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .slide {
+    transition: opacity 1.1s;
+    object-position: 50% 52%;
+  }
+  .slide:first-child {
+    object-position: 78% center;
+  }
+  .slide[aria-hidden='true'] {
+    opacity: 0;
+  }
+  #top::after {
+    content: '';
+    z-index: -1;
+    background:
+      linear-gradient(0deg, #0806038c, transparent 62%),
+      linear-gradient(90deg, #0604017d, transparent 75%);
+  }
+  .hero-inner {
+    min-height: max(510px, calc(100svh - var(--header-height)));
+    padding-block: 80px 8vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  h1 {
+    font-size: clamp(40px, 5vw, 82px);
+    line-height: 1.12;
+  }
+  p {
+    font-size: 19px;
+    margin: 20px 0 30px;
+    color: #ffffffe6;
+    line-height: 1.6;
+  }
+  .indicators button {
+    height: 44px;
+    width: 40px;
+    padding: 3px;
+    cursor: pointer;
+  }
+  .indicators button::after {
+    display: block;
+    content: '';
+    background: white;
+    opacity: 0.35;
+    height: 3px;
+    border-radius: 4px;
+  }
+  .indicators button[aria-current='true']::after {
+    opacity: 1;
+  }
+  @media (max-width: 940px) {
+    .hero-inner {
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: stretch;
+      gap: 10px;
+      padding-bottom: 14px;
+      min-height: max(480px, calc(100svh - var(--header-height)));
+    }
+    .slide:first-child {
+      object-position: 88% 50%;
+    }
+    #top::after {
+      background: linear-gradient(0deg, #070504c4, transparent 78%);
+    }
+    h1 {
+      font-size: clamp(40px, 7vw, 58px);
+    }
+    p {
+      font-size: 17px;
+      margin: 14px 0 30px;
+    }
+    .hero-inner .pill {
+      width: 100%;
+      padding-inline: 12px;
+    }
+  }
+</style>
+<script>
+  const root = document.querySelector<HTMLElement>('#top')!;
+  const photos = root.querySelectorAll('.slide');
+  const buttons = root.querySelectorAll<HTMLButtonElement>('.indicators button');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = true;
+  let index = 0;
+  let timer: number;
+  function schedule() {
+    clearTimeout(timer);
+    if (visible && !reduce.matches && !document.hidden) timer = window.setTimeout(() => show(index + 1), 6000);
+  }
+  function show(next: number) {
+    index = (next + photos.length) % photos.length;
+    photos.forEach((photo, i) => {
+      photo.setAttribute('aria-hidden', String(i !== index));
+      buttons[i].setAttribute('aria-current', String(i === index));
+    });
+    schedule();
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
+  reduce.addEventListener('change', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(root);
+  let start: number | undefined;
+  root.addEventListener('pointerdown', (e) => {
+    start = e.clientX;
+  });
+  root.addEventListener('pointercancel', () => {
+    start = undefined;
+  });
+  root.addEventListener('pointerup', (e) => {
+    if (start !== undefined && Math.abs(start - e.clientX) > 50)
+      show(index + (start > e.clientX ? 1 : -1));
+    start = undefined;
+  });
+</script>

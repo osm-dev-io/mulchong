@@ -1,0 +1,255 @@
+---
+import { Image } from 'astro:assets';
+import { photos as p } from '../content';
+import clamBasket from '../assets/brand/charles-chen-VIepLKCOBWs-unsplash.jpg';
+import vegetables from '../assets/brand/marisol-benitez-QvkAQTNj4zk-unsplash.jpg';
+import chefs from '../assets/brand/madeline-liu-t1YbYcjW57o-unsplash.jpg';
+import certificate from '../assets/brand/certification.jpeg';
+
+const promises = [
+  {
+    image: clamBasket,
+    alt: '대나무 바구니에 수북이 담긴 조개',
+    title: '푸짐한 조개',
+    body: '동죽, 바지락, 홍합을 냄비 가득 담습니다.',
+  },
+  {
+    image: vegetables,
+    alt: '노란 파프리카와 당근, 감자 등 다양한 채소',
+    title: '신선한 식재료',
+    body: '조개와 채소는 신선한 것만 골라 씁니다.',
+  },
+  {
+    image: chefs,
+    alt: '주방에서 함께 음식을 준비하는 두 요리사',
+    title: '가득 담은 정성',
+    body: '조개를 해감할 때부터 한 상을 차릴 때까지 정성을 다합니다.',
+  },
+];
+const strip = [p.manseok, p.room, p.hall, p.queue, p.namyangju, p.gunpo, p.royal];
+---
+
+<section class="wrap values" id="promises" aria-labelledby="promises-title">
+  <h2 id="promises-title">물총칼국수의 세 가지 약속</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    {promises.map(({ image, alt, title, body }) => (
+      <article>
+        <Image src={image} alt={alt} width={1000} loading="lazy" />
+        <h3>{title}</h3>
+        <p>{body}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<div class="filmstrip" aria-hidden="true">
+  <div class="filmstrip-track">
+    {strip.concat(strip).map((src) => (
+      <Image src={src} width={550} alt="" />
+    ))}
+  </div>
+</div>
+<section id="field" class="wrap">
+  <div class="section-heading">
+    <h2>천안 원성동에서 <span>시작한 한 그릇</span></h2>
+    <div class="letter">
+      <p>
+        경기가 어려운 시절, 손님들께 푸짐한 한 그릇을 대접하고 싶다는 마음으로
+        천안 원성동에서 물총칼국수를 시작했습니다.
+      </p>
+      <p>
+        창업 초기에 새벽까지 직접 조개를 해감하던 중, 조개가 물을 내뿜는 모습을 보고
+        ‘물총칼국수’라는 이름을 지었습니다.
+      </p>
+      <p>
+        천안 본점을 찾아주시고 물총칼국수를 사랑해주신 많은 분들 덕분에, 이제는
+        전국 여러 매장에서 이 맛을 만나실 수 있습니다.
+      </p>
+    </div>
+  </div>
+  <div class="collage">
+    {[p.main, p.queue, p.room, p.hall, p.gunpoInterior, p.namyangju].map((src) => (
+      <Image
+        src={src}
+        alt={src === p.main ? '물총칼국수 천안 본점' : src === p.gunpoInterior ? '물총칼국수 군포점 실내' : ''}
+        width={800}
+      />
+    ))}
+  </div>
+</section>
+<section id="trademark" aria-labelledby="trademark-title">
+  <div class="wrap">
+    <h2 id="trademark-title">상표 등록을 마친 우리가 <span>진짜 물총칼국수입니다.</span></h2>
+    <p>
+      비슷한 이름의 매장이 있어 헷갈리실 수 있습니다.<br />
+      천안 원성동에서 시작해 ‘물총’ 상표를 등록한 저희가 원조 물총칼국수입니다.
+    </p>
+    <figure>
+      <Image src={certificate} width={1000} quality={90} alt="‘물총’ 서비스표등록증" loading="lazy" />
+      <figcaption>등록 제 41-0270218호</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .values {
+    padding-block: clamp(90px, 12vw, 184px) 110px;
+  }
+  h2 {
+    margin-bottom: 50px;
+  }
+  article:nth-child(2) {
+    margin-top: 72px;
+  }
+  article img {
+    border-radius: 22px;
+    aspect-ratio: 4/5;
+    width: 100%;
+    object-fit: cover;
+  }
+  h3 {
+    margin: 20px 0 7px;
+  }
+  p {
+    color: #4a453e;
+  }
+  .filmstrip {
+    overflow: hidden;
+  }
+  .filmstrip-track {
+    display: flex;
+    width: max-content;
+    animation: drift-left 77s linear infinite;
+  }
+  @keyframes drift-left {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .filmstrip img {
+    flex: none;
+    width: 18vw;
+    margin-right: 1.2vw;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+  #field {
+    padding-block: clamp(96px, 11.7vw, 180px);
+  }
+  #field .section-heading {
+    align-items: start;
+    gap: 24px;
+  }
+  #field h2 {
+    margin: 0;
+  }
+  #field h2 span {
+    display: block;
+  }
+  .letter {
+    max-width: 34em;
+    font-size: clamp(16px, 1.4vw, 20px);
+    line-height: 1.9;
+    text-wrap: pretty;
+  }
+  .letter p + p {
+    margin-top: 1em;
+  }
+  .collage {
+    display: grid;
+    grid-template-columns: 5fr 3fr 4fr;
+    grid-template-rows: repeat(8, min(8vw, 120px));
+    gap: 1.4vw;
+  }
+  .collage img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 6px 26px #21141016;
+    transform: rotate(-2deg);
+  }
+  .collage img:nth-child(1) {
+    grid-area: 1/1/6/2;
+  }
+  .collage img:nth-child(2) {
+    grid-area: 2/2/5/3;
+    transform: rotate(2deg);
+  }
+  .collage img:nth-child(3) {
+    grid-area: 1/3/5/4;
+    transform: rotate(0);
+  }
+  .collage img:nth-child(4) {
+    grid-area: 6/1/9/2;
+    transform: rotate(1deg);
+  }
+  .collage img:nth-child(5) {
+    grid-area: 5/2/9/3;
+  }
+  .collage img:nth-child(6) {
+    grid-area: 5/3/9/4;
+    transform: rotate(1deg);
+  }
+  #trademark {
+    padding-block: clamp(56px, 6vw, 96px);
+    background: #f5f5f5;
+    text-align: center;
+    text-wrap: balance;
+  }
+  #trademark-title {
+    margin-bottom: 20px;
+    font-size: clamp(24px, 3.8vw, 54px);
+  }
+  #trademark p {
+    line-height: 1.85;
+  }
+  #trademark figure {
+    margin-top: clamp(28px, 3vw, 44px);
+  }
+  #trademark img {
+    width: min(78%, 320px);
+    height: auto;
+    margin-inline: auto;
+    border: 1px solid #0002;
+    box-shadow: 0 14px 38px #2114101a;
+  }
+  #trademark figcaption {
+    margin-top: 16px;
+    color: #4a453e;
+    font-size: 15px;
+  }
+  @media (max-width: 767px) {
+    #trademark-title span {
+      display: block;
+    }
+    #promises-title {
+      font-size: min(8vw, 30px);
+    }
+    .values {
+      padding-block: 90px 64px;
+    }
+    article:nth-child(2) {
+      margin: 0;
+    }
+    article img {
+      aspect-ratio: 4/3;
+    }
+    article:last-child img {
+      object-position: center 64%;
+    }
+    article + article {
+      padding-top: 16px;
+    }
+    .filmstrip img {
+      width: 40vw;
+      margin-right: 10px;
+    }
+    .collage {
+      grid-template-rows: repeat(8, 12vw);
+      gap: 7px;
+    }
+    .collage img {
+      border-radius: 10px;
+    }
+  }
+</style>

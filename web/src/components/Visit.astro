@@ -1,0 +1,271 @@
+---
+import { Image } from 'astro:assets';
+import { menu, stores } from '../content';
+import board from '../assets/menus/full-menu-board.png';
+import storeMap from '../assets/stores/store-map.svg';
+---
+
+<section class="wrap" id="menu">
+  <div class="section-heading">
+    <h2>물총칼국수 대표 메뉴</h2>
+    <button class="btn btn-ghost rounded-full text-base" id="view-board">
+      전체 메뉴판 보기 ＋
+    </button>
+  </div>
+  <div class="dishes">
+    {menu.map((dish, i) => (
+      <article>
+        {i === 0 && <span class="badge rounded-full">대표 메뉴</span>}
+        <Image src={dish.photo} alt={dish.name} width={i === 0 ? 1180 : 660} />
+        <div>
+          <h3>{dish.name}</h3>
+          <p>{dish.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <dialog class="modal" id="board" aria-label="전체 메뉴판">
+    <div class="modal-box w-11/12 max-w-5xl">
+      <form method="dialog" class="flex items-center justify-between mb-4">
+        <h3>전체 메뉴판</h3>
+        <button class="btn btn-circle btn-ghost text-2xl" aria-label="닫기">
+          ×
+        </button>
+      </form>
+      <img
+        src={board.src}
+        width={board.width}
+        height={board.height}
+        alt="본점 식사류와 별미, 안주류 및 주류 가격표"
+        loading="lazy"
+      />
+      <p class="mt-4 text-sm">메뉴와 가격은 매장에 따라 달라질 수 있습니다.</p>
+    </div>
+    <form method="dialog" class="modal-backdrop">
+      <button aria-label="메뉴판 닫기"></button>
+    </form>
+  </dialog>
+</section>
+<section class="wrap" id="where" aria-labelledby="where-title">
+  <h2 id="where-title">가까운 매장 찾기</h2>
+  <div class="finder">
+    <div class="directory">
+      <label class="input w-full h-12 rounded-xl bg-white">
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </svg>
+        <input
+          id="store-search"
+          type="search"
+          aria-label="지역 또는 매장명"
+          placeholder="지역 또는 매장명 검색"
+        />
+      </label>
+      <ul class="results">
+        {stores.map((store) => (
+          <li data-terms={[store.name, store.address, store.keywords].join(' ')}>
+            <h3>{store.name}</h3>
+            <p>{store.address}</p>
+            <a
+              class="btn btn-sm rounded-full"
+              href={'https://naver.me/' + store.place}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={store.name + ' 네이버에서 보기 (새 창)'}
+            >
+              네이버에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p id="empty" role="status" hidden>
+        검색 결과가 없습니다. 다른 지역이나 매장명을 입력해 주세요.
+      </p>
+    </div>
+    <img
+      class="store-map"
+      src={storeMap.src}
+      width={storeMap.width}
+      height={storeMap.height}
+      loading="lazy"
+      alt="북쪽부터 남양주점, 군포점, 수원 만석공원점, 화성 융건릉점, 천안 본점 순으로 표시한 매장 위치 약도"
+    />
+  </div>
+</section>
+<style>
+  #menu {
+    padding-top: 40px;
+  }
+  .dishes {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 14px;
+  }
+  article {
+    background: #f4f4f0;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  article:first-child {
+    background: var(--color-primary);
+    color: white;
+    position: relative;
+  }
+  .badge {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    height: 30px;
+    font-weight: 700;
+  }
+  article img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  article:first-child img {
+    aspect-ratio: 1.75;
+  }
+  article div {
+    padding: 18px 18px 24px;
+  }
+  article:first-child div {
+    padding: 24px 28px;
+  }
+  article:not(:first-child) h3 {
+    font-size: 20px;
+  }
+  article p {
+    font-size: 15px;
+    margin-top: 6px;
+  }
+  #where {
+    margin-block: clamp(90px, 12vw, 180px);
+    scroll-margin-top: 25px;
+  }
+  .finder {
+    margin-top: clamp(28px, 3vw, 48px);
+    display: grid;
+    grid-template-columns: minmax(430px, 1fr) 1.08fr;
+    align-items: start;
+    gap: clamp(28px, 4vw, 68px);
+  }
+  .finder input:focus-visible {
+    outline: none;
+  }
+  .store-map {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+  }
+  .results {
+    margin-top: 8px;
+  }
+  .results li:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 12px;
+    border-bottom: 1px solid #0002;
+    padding-block: 16px;
+  }
+  .results h3 {
+    font-size: 20px;
+  }
+  .results p {
+    font-size: 14px;
+    color: #57524c;
+  }
+  .results a {
+    grid-area: 1 / 2 / 3 / 3;
+    height: 38px;
+    background: white;
+    border: 1px solid #dedad6;
+    color: var(--color-primary);
+    box-shadow: none;
+  }
+  .results a:hover {
+    background: var(--brand-soft);
+    border-color: currentColor;
+  }
+  #empty {
+    margin-top: 24px;
+  }
+  @media (max-width: 1000px) {
+    .dishes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    article:first-child {
+      grid-column: 1/-1;
+    }
+    article:first-child img {
+      aspect-ratio: 2.2;
+    }
+  }
+  @media (max-width: 860px) {
+    .finder {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 500px) {
+    .results a {
+      grid-row: 1;
+    }
+    .results p {
+      grid-column: 1 / -1;
+      font-size: clamp(13px, 4vw, 14px);
+      letter-spacing: -0.02em;
+    }
+  }
+  @media (max-width: 760px) {
+    .dishes {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    article:first-child img,
+    article img {
+      aspect-ratio: 1.25;
+    }
+    article:first-child div,
+    article div {
+      padding: 15px;
+    }
+    article:not(:first-child) h3 {
+      font-size: 18px;
+    }
+    article:last-child {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    article:last-child img {
+      height: 100%;
+    }
+  }
+</style>
+<script>
+  document
+    .querySelector('#view-board')!
+    .addEventListener('click', () => document.querySelector<HTMLDialogElement>('#board')!.showModal());
+  const search = document.querySelector<HTMLInputElement>('#store-search')!;
+  const stores = document.querySelectorAll<HTMLElement>('[data-terms]');
+  const normalize = (txt: string) => txt.toLowerCase().replace(/\s/g, '');
+  search.addEventListener('input', () => {
+    let count = 0;
+    for (const store of stores) {
+      store.hidden = !normalize(store.dataset.terms!).includes(normalize(search.value));
+      if (!store.hidden) count++;
+    }
+    document.querySelector<HTMLElement>('#empty')!.hidden = !!count;
+  });
+</script>

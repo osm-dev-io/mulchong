@@ -3,9 +3,9 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { basename, extname, relative, resolve, sep } from 'node:path';
 import sharp from 'sharp';
 
-// Keep the newest site path first when two files contain identical bytes.
+// Prefer the web copy when two files contain identical bytes.
 const root = resolve(process.cwd(), '..');
-const folders = ['web/src', 'web/public', 'site/assets', 'site/public', 'reference'];
+const folders = ['web/src', 'web/public', 'reference'];
 const categories = ['메뉴·제품', '배너', '매장', '브랜드', '수상·등록', '가맹 참고', '기타'];
 const labels: Record<string, [string, string, string?]> = {
   'mulchong.png': ['물총칼국수', '메뉴·제품', '첫 화면 · 대표 메뉴'],
@@ -109,7 +109,8 @@ export async function scan() {
       continue;
     }
     const name = basename(path);
-    const key = path.startsWith('reference/') ? path.slice('reference/'.length) : name;
+    const archived = path.startsWith('reference/legacy/');
+    const key = !archived && path.startsWith('reference/') ? path.slice('reference/'.length) : name;
     const parent = path.split('/').at(-2) ?? '';
     const fallback: Record<string, string> = {
       stores: '매장',
@@ -124,11 +125,7 @@ export async function scan() {
       basename(name, extname(name)),
       fallback[parent] ?? '기타',
     ];
-    const source = path.startsWith('web/')
-      ? '새 사이트'
-      : path.startsWith('reference/')
-        ? '참고 전용'
-        : '기존 사이트만';
+    const source = path.startsWith('web/') ? '운영 사이트' : archived ? '보관 이미지' : '참고 전용';
     const orientation = !info.width
       ? '기타'
       : info.width === info.height
@@ -145,7 +142,7 @@ export async function scan() {
       source,
       orientation,
       format: extname(name).slice(1).toUpperCase().replace(/^JPG$/, 'JPEG'),
-      usage: source === '새 사이트' ? usage : undefined,
+      usage: source === '운영 사이트' ? usage : undefined,
       rank: order.includes(key) ? order.indexOf(key) : order.length,
     });
   }

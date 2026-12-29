@@ -93,7 +93,7 @@ const fileCount = assets.reduce((n, a) => n + a.paths.length, 0);
         </div>
         <div class="summary">
           <h2>보관 위치</h2>
-          {['새 사이트', '기존 사이트만', '참고 전용'].map((source, i) => (
+          {['운영 사이트', '보관 이미지', '참고 전용'].map((source, i) => (
             <button data-source={source} aria-pressed="false">
               <i class={'dot dot-' + i}></i>
               {source}
@@ -123,8 +123,8 @@ const fileCount = assets.reduce((n, a) => n + a.paths.length, 0);
             <label>
               <select id="source" aria-label="보관 위치">
                 <option value="">모든 위치</option>
-                <option>새 사이트</option>
-                <option>기존 사이트만</option>
+                <option>운영 사이트</option>
+                <option>보관 이미지</option>
                 <option>참고 전용</option>
               </select>
               <Down />

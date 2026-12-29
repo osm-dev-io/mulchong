@@ -5,6 +5,7 @@ import clamBasket from '../assets/brand/charles-chen-VIepLKCOBWs-unsplash.jpg';
 import vegetables from '../assets/brand/marisol-benitez-QvkAQTNj4zk-unsplash.jpg';
 import chefs from '../assets/brand/madeline-liu-t1YbYcjW57o-unsplash.jpg';
 import certificate from '../assets/brand/certification.jpeg';
+import slogan from '../assets/brand/mulchong-slogan.png';
 
 const promises = [
   {
@@ -75,6 +76,15 @@ const strip = [p.manseok, p.room, p.hall, p.queue, p.namyangju, p.gunpo, p.royal
       />
     ))}
   </div>
+  <Image
+    class="slogan"
+    src={slogan}
+    alt="맛은 넘치도록, 마음은 오래도록. 물총칼국수"
+    widths={[400, 800, 1200, 1600]}
+    sizes="(max-width: 840px) calc(100vw - 40px), 800px"
+    quality={90}
+    loading="lazy"
+  />
 </section>
 <section id="trademark" aria-labelledby="trademark-title">
   <div class="wrap">
@@ -133,7 +143,14 @@ const strip = [p.manseok, p.room, p.hall, p.queue, p.namyangju, p.gunpo, p.royal
     border-radius: 16px;
   }
   #field {
-    padding-block: clamp(96px, 11.7vw, 180px);
+    padding-block: clamp(96px, 11.7vw, 180px) clamp(48px, 7vw, 104px);
+  }
+  .slogan {
+    display: block;
+    width: min(100%, 800px);
+    height: auto;
+    margin: clamp(48px, 7vw, 104px) auto 0;
+    border-radius: 16px;
   }
   #field .section-heading {
     align-items: start;

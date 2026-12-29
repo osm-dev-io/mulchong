@@ -1,6 +1,6 @@
 import type { stores } from './content';
 
-type Branch = (typeof stores)[number]['name'];
+type Branch = Extract<(typeof stores)[number], { place: string }>['name'];
 
 // 네이버 지도에서 확인한 매장별 플레이스 ID. 리뷰 탭으로 연결한다.
 const places: Record<Branch, string> = {

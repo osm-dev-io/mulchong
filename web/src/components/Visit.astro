@@ -75,15 +75,19 @@ import storeMap from '../assets/stores/store-map.svg';
           <li data-terms={[store.name, store.address, store.keywords].join(' ')}>
             <h3>{store.name}</h3>
             <p>{store.address}</p>
-            <a
-              class="btn btn-sm rounded-full"
-              href={'https://naver.me/' + store.place}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={store.name + ' 네이버에서 보기 (새 창)'}
-            >
-              네이버에서 보기 <span aria-hidden="true">↗</span>
-            </a>
+            {'opening' in store ? (
+              <span class="opening">{store.opening}</span>
+            ) : (
+              <a
+                class="btn btn-sm rounded-full"
+                href={'https://naver.me/' + store.place}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={store.name + ' 네이버에서 보기 (새 창)'}
+              >
+                네이버에서 보기 <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </li>
         ))}
       </ul>
@@ -97,7 +101,7 @@ import storeMap from '../assets/stores/store-map.svg';
       width={storeMap.width}
       height={storeMap.height}
       loading="lazy"
-      alt="북쪽부터 남양주점, 군포점, 수원 만석공원점, 화성 융건릉점, 천안 본점 순으로 표시한 매장 위치 약도"
+      alt="북쪽부터 남양주점, 군포점, 수원 만석공원점, 화성 융건릉점, 안성점(오픈 예정), 천안 본점 순으로 표시한 매장 위치 약도"
     />
   </div>
 </section>
@@ -185,8 +189,16 @@ import storeMap from '../assets/stores/store-map.svg';
     font-size: 14px;
     color: #57524c;
   }
-  .results a {
+  .results a,
+  .opening {
     grid-area: 1 / 2 / 3 / 3;
+  }
+  .opening {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  .results a {
     height: 38px;
     background: white;
     border: 1px solid #dedad6;
@@ -217,7 +229,8 @@ import storeMap from '../assets/stores/store-map.svg';
     }
   }
   @media (max-width: 500px) {
-    .results a {
+    .results a,
+    .opening {
       grid-row: 1;
     }
     .results p {

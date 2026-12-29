@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="600" viewBox="0 0 640 600" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
 <title>물총칼국수 매장 위치</title>
-<desc>경기도 남양주, 군포, 수원, 화성의 매장과 충청남도 천안 본점 위치를 표시한 약도입니다.</desc>
+<desc>경기도 남양주, 군포, 수원, 화성의 매장, 오픈 예정인 안성점과 충청남도 천안 본점 위치를 표시한 약도입니다.</desc>
 <!-- 시군구 경계는 통계청 2018년 자료를 단순화함. https://github.com/southkorea/southkorea-maps -->
 <rect width="640" height="600" fill="#d7e8ef"/>
 <g stroke="#d6d4cd" stroke-width="1" stroke-linejoin="round" fill-rule="evenodd">
@@ -116,7 +116,6 @@
 <text x="506" y="288">이천</text>
 <text x="330.4" y="425.6">평택</text>
 <text x="288.9" y="534.8">아산</text>
-<text x="403" y="412.6">안성</text>
 <text x="137.4" y="480.2">당진</text>
 <text x="195.5" y="267">안산</text>
 </g>
@@ -137,6 +136,11 @@
 <circle cx="285.8" cy="310.5" r="9" stroke="white" stroke-width="3"/>
 <rect x="114" y="299" width="116" height="44" rx="11" stroke="none"/>
 <text x="172" y="329" fill="white" font-size="23" font-weight="700" letter-spacing="-.6" text-anchor="middle" stroke="none">융건릉점</text>
+<path d="M403 406 L428 390 H464" fill="none" stroke-width="2"/>
+<circle cx="403" cy="406" r="8" fill="white" stroke-width="3"/>
+<rect x="450" y="355" width="114" height="70" rx="11" fill="white" stroke-width="2"/>
+<text x="507" y="385" font-size="23" font-weight="700" text-anchor="middle" stroke="none">안성점</text>
+<text x="507" y="411" font-size="18" font-weight="600" text-anchor="middle" stroke="none">오픈 예정</text>
 <path d="M351 519 L376 501 H458" fill="none" stroke-width="2"/>
 <circle cx="351" cy="519" r="9" stroke="white" stroke-width="3"/>
 <rect x="396.5" y="479" width="123" height="44" rx="11" stroke="none"/>

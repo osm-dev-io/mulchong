@@ -68,6 +68,12 @@ export const stores = [
     address: '경기 남양주시 백봉로 32 근린상가A동 106호, 107호',
     keywords: '경기도 호평동 두산 알프하임',
   },
+  {
+    name: '안성점',
+    opening: '2027년 1월 오픈 예정',
+    address: '안성시 석정동 중앙로 324-7',
+    keywords: '경기도 경기 안성시',
+  },
 ] as const;
 
 export const menu = [

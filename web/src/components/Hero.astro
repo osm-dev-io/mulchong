@@ -1,6 +1,8 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
+import slogan from '../assets/brand/mulchong-slogan.png';
 import { photos } from '../content';
+const lettering = await getImage({ src: slogan, format: 'webp', quality: 92 });
 const slides = [
   [photos.noodles, '김이 오르는 물총칼국수'],
   [photos.clams, '동죽과 바지락, 홍합을 담은 냄비'],
@@ -25,9 +27,28 @@ const slides = [
   <div class="wrap hero-inner">
     <div>
       <h1>
-        맛은 넘치도록,
-        <br />
-        마음은 오래도록
+        <span class="sr-only">맛은 넘치도록, 마음은 오래도록</span>
+        <svg aria-hidden="true" viewBox="220 72 1332 542">
+          <defs>
+            <clipPath id="slogan-crop">
+              <path d="M220 72H1310V326H1552V614H390V390H220Z" />
+            </clipPath>
+            <!-- 빨강과 검정 먹 모두 녹색 성분이 적어 같은 마스크로 분리할 수 있다. -->
+            <filter id="slogan-ink" color-interpolation-filters="sRGB">
+              <feColorMatrix values="0 0 0 0 1
+                                     0 0 0 0 1
+                                     0 0 0 0 1
+                                     0 -1.35 0 1.15 0" />
+            </filter>
+          </defs>
+          <image
+            href={lettering.src}
+            width={slogan.width}
+            height={slogan.height}
+            clip-path="url(#slogan-crop)"
+            filter="url(#slogan-ink)"
+          />
+        </svg>
       </h1>
       <p>천안 원성동에서 시작한 물총칼국수</p>
       <a class="btn pill" href="#join">가맹 문의</a>
@@ -83,8 +104,12 @@ const slides = [
     gap: 24px;
   }
   h1 {
-    font-size: clamp(40px, 5vw, 82px);
-    line-height: 1.12;
+    width: clamp(430px, 42vw, 660px);
+    max-width: 100%;
+  }
+  h1 svg {
+    width: 100%;
+    filter: drop-shadow(0 2px 6px #0006);
   }
   p {
     font-size: 19px;
@@ -123,9 +148,6 @@ const slides = [
     }
     #top::after {
       background: linear-gradient(0deg, #070504c4, transparent 78%);
-    }
-    h1 {
-      font-size: clamp(40px, 7vw, 58px);
     }
     p {
       font-size: 17px;

@@ -5,7 +5,7 @@
   themes: light --default;
 }
 html {
-  --header-height: 68px;
+  --header-height: 76px;
   scroll-behavior: smooth;
   scroll-padding-block-start: var(--header-height);
 }
@@ -78,7 +78,7 @@ button {
 }
 @media (max-width: 940px) {
   html {
-    --header-height: 58px;
+    --header-height: 64px;
   }
   body {
     font-size: 16px;
@@ -95,7 +95,7 @@ button {
 }
 @media (max-width: 500px) {
   html {
-    --header-height: 89px;
+    --header-height: 98px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

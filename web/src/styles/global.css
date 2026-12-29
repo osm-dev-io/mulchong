@@ -10,6 +10,8 @@ html {
   scroll-padding-block-start: var(--header-height);
 }
 html[data-theme='light'] {
+  --color-base-100: #faf6ef;
+  --color-base-200: #f2ebdf;
   --color-primary: #a32d25;
   --color-primary-content: #fff;
   --brand-deep: color-mix(in srgb, var(--color-primary) 82%, black);

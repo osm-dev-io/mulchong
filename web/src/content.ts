@@ -85,7 +85,7 @@ export const menu = [
   {
     photo: pancake,
     name: '해물파전',
-    description: '오징어와 굴을 넣고 노릇하게 부친 파전',
+    description: '오징어와 다양한 해물을 넣고 노릇하게 부친 파전',
   },
   {
     photo: pork,

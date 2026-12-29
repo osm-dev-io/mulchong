@@ -1,0 +1,68 @@
+---
+import { instagram, phone, stores } from '../content';
+
+interface Props {
+  homepage: string;
+  description: string;
+  logo: string;
+}
+
+const { homepage, description, logo } = Astro.props;
+const brand = '물총칼국수';
+const organization = { '@id': homepage + '#organization' };
+const restaurants = stores
+  .filter((store) => 'place' in store)
+  .map((store) => {
+    // 매장 목록의 도·시 다음에 오는 구와 층수까지 도로명 주소에 유지한다.
+    const [region, city, ...street] = store.address.split(' ');
+    return {
+      '@type': 'Restaurant',
+      '@id': homepage + '#store-' + store.place,
+      name: brand + ' ' + store.name,
+      branchOf: organization,
+      servesCuisine: '한식',
+      hasMenu: homepage + '#menu',
+      hasMap: 'https://naver.me/' + store.place,
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'KR',
+        addressRegion: region,
+        addressLocality: city,
+        streetAddress: street.join(' '),
+      },
+    };
+  });
+
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': homepage + '#website',
+      url: homepage,
+      name: brand,
+      description,
+      inLanguage: 'ko-KR',
+      publisher: organization,
+    },
+    {
+      '@type': 'Organization',
+      ...organization,
+      name: brand,
+      legalName: '주식회사 엠케이',
+      url: homepage,
+      logo: new URL(logo, homepage).href,
+      sameAs: [instagram],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: '가맹 상담',
+        telephone: phone,
+        areaServed: 'KR',
+      },
+    },
+    ...restaurants,
+  ],
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />

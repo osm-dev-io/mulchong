@@ -12,6 +12,7 @@ import Reviews from '../components/Reviews.astro';
 import Visit from '../components/Visit.astro';
 import MealKit from '../components/MealKit.astro';
 import Contact from '../components/Contact.astro';
+import StructuredData from '../components/StructuredData.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const links = [
   ['field', '브랜드'],
@@ -21,10 +22,10 @@ const links = [
   ['kit', '밀키트'],
   ['join', '창업 안내'],
 ];
-const title = '물총칼국수 | 칼국수 프랜차이즈 창업 상담';
+const title = '물총칼국수 | 천안 원성동에서 시작한 동죽칼국수 전문점 · 가맹 창업';
 const description =
-  '동죽과 바지락, 홍합을 듬뿍 넣은 물총칼국수. 대표 메뉴와 가까운 매장, 창업 절차를 살펴보세요.';
-const absolute = (path: string) => (Astro.site ? new URL(base + path, Astro.site).href : base + path);
+  '천안 원성동에서 시작한 물총칼국수. 동죽과 바지락, 홍합을 듬뿍 넣은 시원한 칼국수와 해물파전, 강황수육을 만나보세요. 가까운 매장 위치와 칼국수 프랜차이즈 창업 절차를 확인하세요.';
+const homepage = new URL(base, Astro.site ?? Astro.url).href;
 const ogImage = await getImage({
   src: slogan,
   width: 1200,
@@ -46,14 +47,17 @@ const ogImage = await getImage({
     <link rel="icon" href={base + 'favicon.png'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="물총칼국수" />
+    <meta property="og:locale" content="ko_KR" />
     <meta property="og:image" content={new URL(ogImage.src, Astro.site ?? Astro.url).href} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="맛은 넘치도록, 마음은 오래도록. 물총칼국수" />
     <meta property="og:type" content="website" />
-    {Astro.site && <meta property="og:url" content={absolute('')} />}
-    {Astro.site && <link rel="canonical" href={absolute('')} />}
+    {Astro.site && <meta property="og:url" content={homepage} />}
+    {Astro.site && <link rel="canonical" href={homepage} />}
+    <StructuredData homepage={homepage} description={description} logo={wordmark.src} />
   </head>
   <body>
     <a href="#content" class="sr-only focus:not-sr-only">

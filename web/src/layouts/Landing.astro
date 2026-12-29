@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
+import slogan from '../assets/brand/mulchong-slogan.png';
 import mulchongi from '../assets/brand/mulchongi.webp';
 import wordmark from '../assets/brand/wordmark-horizontal.png';
 import wordmarkFont from '../assets/fonts/source-han-serif-kr-heavy.woff2?url';
@@ -24,6 +25,14 @@ const title = '물총칼국수 | 칼국수 프랜차이즈 창업 상담';
 const description =
   '동죽과 바지락, 홍합을 듬뿍 넣은 물총칼국수. 대표 메뉴와 가까운 매장, 창업 절차를 살펴보세요.';
 const absolute = (path: string) => (Astro.site ? new URL(base + path, Astro.site).href : base + path);
+const ogImage = await getImage({
+  src: slogan,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpg',
+  quality: 92,
+});
 ---
 
 <!doctype html>
@@ -37,7 +46,11 @@ const absolute = (path: string) => (Astro.site ? new URL(base + path, Astro.site
     <link rel="icon" href={base + 'favicon.png'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={absolute('og-image.jpg')} />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site ?? Astro.url).href} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="맛은 넘치도록, 마음은 오래도록. 물총칼국수" />
     <meta property="og:type" content="website" />
     {Astro.site && <meta property="og:url" content={absolute('')} />}
     {Astro.site && <link rel="canonical" href={absolute('')} />}
